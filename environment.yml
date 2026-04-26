@@ -1,0 +1,29 @@
+name: doc-enricher
+
+channels:
+  - conda-forge
+  - defaults
+
+dependencies:
+  # ── Runtime ──────────────────────────────────────────────────────────────
+  - python=3.12
+  - numpy>=1.26          # vector math for the store
+  - pandoc               # document → AST conversion (conda-forge build)
+
+  # ── Embedding backends (pick one or both) ────────────────────────────────
+  # Offline / local — no API key needed
+  - pip:
+    - sentence-transformers>=3.0   # local backend
+
+  # OpenAI backend — uncomment if you want to use text-embedding-3-small
+  # - pip:
+  #   - openai>=1.30
+
+  # ── Dev / test ────────────────────────────────────────────────────────────
+  - pip:
+    - pytest>=8.0
+    - pytest-cov
+
+  # Install the package itself in editable mode
+  - pip:
+    - -e ".[local]"

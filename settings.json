@@ -1,0 +1,17 @@
+{
+  // Python interpreter — point at your conda env
+  // Adjust path to match your system
+  "python.defaultInterpreterPath": "C:/Users/YOU/miniconda3/envs/doc-enricher/python.exe",
+
+  // Tell Copilot to use instruction files from .github
+  "github.copilot.chat.codeGeneration.useInstructionFiles": true,
+  "chat.promptFiles": true,
+
+  // Copilot instruction file — inject architecture context at chat time
+  // (complement to the MCP tool; use one or both)
+  "github.copilot.chat.codeGeneration.instructions": [
+    {
+      "file": "${workspaceFolder}/../.github/copilot-instructions.md"
+    }
+  ]
+}

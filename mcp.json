@@ -1,0 +1,41 @@
+{
+  // .vscode/mcp.json
+  // Tells VS Code (GitHub Copilot) how to start the doc-enricher MCP server.
+  //
+  // Replace the paths below with your own:
+  //   ${condaRoot}  → e.g. C:/Users/you/miniconda3
+  //   ${envName}    → your conda environment name (e.g. doc-enricher)
+  //   ${workspaceFolder} is a built-in VS Code variable.
+  //
+  // After editing, open the Command Palette → "MCP: List Servers" to verify.
+  "servers": {
+    "doc-enricher": {
+      // "type": "stdio" means VS Code launches the process itself and
+      // communicates over stdin/stdout (standard MCP transport).
+      "type": "stdio",
+
+      // Windows Conda: call the Python inside your environment directly.
+      // Adjust the path to match your miniconda/anaconda installation.
+      "command": "C:/Users/YOU/miniconda3/envs/doc-enricher/python.exe",
+
+      "args": [
+        "-m",
+        "doc_enricher.mcp_server"
+      ],
+
+      // Working directory — the repo root is a safe default.
+      "cwd": "${workspaceFolder}",
+
+      "env": {
+        // Set to "openai" and add your key if you prefer the OpenAI backend.
+        "DOC_ENRICHER_BACKEND": "local",
+
+        // Uncomment and fill in if using backend=openai:
+        // "OPENAI_API_KEY": "sk-..."
+
+        // Increase to DEBUG for troubleshooting.
+        "DOC_ENRICHER_LOG_LEVEL": "WARNING"
+      }
+    }
+  }
+}

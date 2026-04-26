@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.backends.legacy:build"
+
+[project]
+name = "doc-enricher"
+version = "1.0.0"
+description = "Parse documents via pandoc AST into semantic chunks and embed them for LLM context."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+
+dependencies = [
+    "numpy>=1.26",
+]
+
+[project.optional-dependencies]
+# Offline embedding (no API key needed)
+local = [
+    "sentence-transformers>=3.0",
+]
+# OpenAI embedding backend
+openai = [
+    "openai>=1.30",
+]
+# Everything
+all = [
+    "sentence-transformers>=3.0",
+    "openai>=1.30",
+]
+
+[project.scripts]
+# Main CLI: doc-enricher index / query / context / mcp
+doc-enricher = "doc_enricher.cli:main"
+# Convenience alias to start just the MCP server
+doc-enricher-mcp = "doc_enricher.mcp_server:serve"
+
+[tool.setuptools.packages.find]
+where = ["src"]
